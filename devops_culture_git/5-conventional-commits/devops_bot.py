@@ -3,6 +3,10 @@
 
 
 def bot_status(name, energy):
+    if energy > 100:
+       energy = 100
+    if energy < 0:
+        energy = 0
     return f"{name} is online with {energy}% energy"
   
 def deploy():
@@ -12,3 +16,5 @@ def deploy():
 if __name__ == "__main__":
     print(bot_status("HolbieBot", 100))
     print(deploy())
+    print(bot_status("HolbieBot", 150))
+    print(bot_status("HolbieBot", -20))
